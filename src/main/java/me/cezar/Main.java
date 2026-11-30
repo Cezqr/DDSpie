@@ -1,20 +1,40 @@
 package me.cezar;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import me.cezar.dds.DirectDrawSurface;
+import me.cezar.dds.Header;
+
+import javax.swing.*;
+import java.io.InputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+
 public class Main
 {
+
     static void main()
     {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+        DirectDrawSurface dds = null;
 
-        for (int i = 1; i <= 5; i++)
+        try (InputStream stream = Main.class.getResourceAsStream("/rafale_c_f3_n.dds"))
         {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+            if (stream == null) return;
+            byte[] rawBuf = stream.readAllBytes();
+            ByteBuffer buf = ByteBuffer.wrap(rawBuf);
+            buf.order(ByteOrder.LITTLE_ENDIAN);
+
+            dds = new DirectDrawSurface(buf);
         }
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        if (dds == null) return;
+
+        Header h = dds.header;
+
+        IO.println("Compression code: " + dds.compression);
+        IO.println("Dimensions: " + h.dwWidth + " x " + h.dwHeight);
+        IO.println("Surface size: " + ((int)(dds.pixels.length / 1e4)) / 100f + "MB");
     }
+
 }
