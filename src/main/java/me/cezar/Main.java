@@ -1,9 +1,7 @@
 package me.cezar;
 
 import me.cezar.dds.DirectDrawSurface;
-import me.cezar.dds.Header;
 
-import javax.swing.*;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -11,11 +9,11 @@ import java.nio.ByteOrder;
 public class Main
 {
 
-    static void main()
+    static void main(String[] args)
     {
         DirectDrawSurface dds = null;
 
-        try (InputStream stream = Main.class.getResourceAsStream("/rafale_c_f3_n.dds"))
+        try (InputStream stream = Main.class.getResourceAsStream("/t_80_gun_n.dds"))
         {
             if (stream == null) return;
             byte[] rawBuf = stream.readAllBytes();
@@ -30,11 +28,12 @@ public class Main
 
         if (dds == null) return;
 
-        Header h = dds.header;
+        IO.println("Compression: " + dds.compression);
+        IO.println("Dimensions: " + dds.getWidth() + "x" + dds.getHeight());
+        IO.println("Size: " + dds.mainSurface.capacity() + "B");
 
-        IO.println("Compression code: " + dds.compression);
-        IO.println("Dimensions: " + h.dwWidth + " x " + h.dwHeight);
-        IO.println("Surface size: " + ((int)(dds.pixels.length / 1e4)) / 100f + "MB");
+        Viewer viewer = new Viewer(dds);
+        viewer.run();
     }
 
 }
