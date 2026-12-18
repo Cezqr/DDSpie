@@ -29,7 +29,7 @@ jobs:
       - name: Build Native Image
         run: ./gradlew nativeCompile --no-daemon
 
-      - name: Embed Custom Icon into DDSpie.exe
+      - name: Embed Custom Icon
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -37,8 +37,8 @@ jobs:
           gh release download v2.0.0 --repo electron/rcedit --pattern "rcedit-x64.exe"
           .\rcedit-x64.exe "build\native\nativeCompile\DDSpie.exe" --set-icon "src\main\resources\file_dds_format_type_icon_134686.ico"
 
-      - name: Upload DDSpie.exe artifact
+      - name: Upload windows artifact
         uses: actions/upload-artifact@v4
         with:
-          name: DDSpie-windows-x64
+          name: DDSpie.exe
           path: build/native/nativeCompile/DDSpie.exe
