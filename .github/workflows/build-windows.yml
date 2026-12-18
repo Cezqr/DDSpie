@@ -34,7 +34,7 @@ jobs:
         run: |
           $rceditUrl = "https://github.com"
           Invoke-WebRequest -Uri $rceditUrl -OutFile rcedit.exe
-          .\rcedit.exe "build\native\nativeCompile\DDSpie.exe" --set-icon "src\main\resources\icon.ico"
+          .\rcedit.exe "build\native\nativeCompile\DDSpie.exe" --set-icon "src\main\resources\file_dds_format_type_icon_134686.ico"
 
       - name: Upload DDSpie.exe artifact
         uses: actions/upload-artifact@v4
