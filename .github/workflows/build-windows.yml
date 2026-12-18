@@ -1,0 +1,43 @@
+name: Build Windows Native Executable
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up GraalVM 25
+        uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: '25'
+          distribution: 'graalvm'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          cache: 'gradle'
+
+      - name: Grant execute permission for gradlew
+        run: git update-index --chmod=+x gradlew
+
+      - name: Build Native Image
+        run: ./gradlew nativeCompile --no-daemon
+
+      - name: Embed Custom Icon into DDSpie.exe
+        shell: pwsh
+        run: |
+          $rceditUrl = "https://github.com"
+          Invoke-WebRequest -Uri $rceditUrl -OutFile rcedit.exe
+          .\rcedit.exe "build\native\nativeCompile\DDSpie.exe" --set-icon "src\main\resources\icon.ico"
+
+      - name: Upload DDSpie.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DDSpie-windows-x64
+          path: build/native/nativeCompile/DDSpie.exe
