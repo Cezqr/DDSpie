@@ -32,9 +32,9 @@ jobs:
       - name: Embed Custom Icon into DDSpie.exe
         shell: pwsh
         run: |
-          $rceditUrl = "https://github.com"
-          Invoke-WebRequest -Uri $rceditUrl -OutFile rcedit.exe
-          .\rcedit.exe "build\native\nativeCompile\DDSpie.exe" --set-icon "src\main\resources\file_dds_format_type_icon_134686.ico"
+          gh release download v2.0.0 --repo electron/rcedit --pattern "rcedit-x64.exe"
+          .\rcedit-x64.exe "build\native\nativeCompile\DDSpie.exe" --set-icon "src\main\resources\icon.ico"
+
 
       - name: Upload DDSpie.exe artifact
         uses: actions/upload-artifact@v4
