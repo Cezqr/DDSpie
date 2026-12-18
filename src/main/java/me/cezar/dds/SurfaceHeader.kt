@@ -19,7 +19,7 @@ class SurfaceHeader(buf: ByteBuffer) {
     val caps4: Int = buf.getInt()
     val reserved2: Int = buf.getInt()
 
-    // ----- dwFlags -----
+    // dwFlags
     val isCapsValid: Boolean get() = (flags and DDSD_CAPS) != 0
     val isHeightValid: Boolean get() = (flags and DDSD_HEIGHT) != 0
     val isWidthValid: Boolean get() = (flags and DDSD_WIDTH) != 0
@@ -29,12 +29,12 @@ class SurfaceHeader(buf: ByteBuffer) {
     val isLinearSizeValid: Boolean get() = (flags and DDSD_LINEARSIZE) != 0
     val isDepthValid: Boolean get() = (flags and DDSD_DEPTH) != 0
 
-    // ----- dwCaps -----
+    // dwCaps
     val isComplex: Boolean get() = (caps and DDSCAPS_COMPLEX) != 0
     val isMipmap: Boolean get() = (caps and DDSCAPS_MIPMAP) != 0
     val isTexture: Boolean get() = (caps and DDSCAPS_TEXTURE) != 0
 
-    // ----- dwCaps2: cubemap -----
+    // dwCaps2
     val isCubemap: Boolean get() = (caps2 and DDSCAPS2_CUBEMAP) != 0
     val isCubemapPositiveX: Boolean get() = (caps2 and DDSCAPS2_CUBEMAP_POSITIVEX) != 0
     val isCubemapNegativeX: Boolean get() = (caps2 and DDSCAPS2_CUBEMAP_NEGATIVEX) != 0
