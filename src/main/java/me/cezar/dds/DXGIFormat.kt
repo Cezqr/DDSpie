@@ -1,10 +1,8 @@
-package me.cezar.dds;
+package me.cezar.dds
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.HashMap
 
-public enum DXGIFormat
-{
+enum class DXGIFormat(private val value: Int) {
 
     UNKNOWN(0),
     R32G32B32A32_TYPELESS(1),
@@ -128,24 +126,22 @@ public enum DXGIFormat
     SAMPLER_FEEDBACK_MIN_MIP_OPAQUE(189),
     SAMPLER_FEEDBACK_MIP_REGION_USED_OPAQUE(190),
     A4B4G4R4_UNORM(191),
-    FORCE_UINT(0xffffffff);
+    FORCE_UINT(-0x1);
 
-    private static final Map<Integer, DXGIFormat> BY_VALUE = new HashMap<>();
+    companion object {
 
-    static {
-        for (DXGIFormat format : values()) {
-            BY_VALUE.put(format.value, format);
+        private val BY_VALUE: MutableMap<Int?, DXGIFormat?> = HashMap()
+
+        init {
+            for (format in entries) {
+                BY_VALUE[format.value] = format
+            }
         }
+
+        fun fromValue(value: Int): DXGIFormat {
+            return BY_VALUE.getOrDefault(value, UNKNOWN)!!
+        }
+
     }
 
-    private final int value;
-
-    DXGIFormat(int value) {
-        this.value = value;
-    }
-
-    public static DXGIFormat fromValue(int value) {
-        return BY_VALUE.getOrDefault(value, UNKNOWN);
-    }
-    
 }

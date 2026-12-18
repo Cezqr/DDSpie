@@ -1,0 +1,27 @@
+{
+  "reflection": [
+    {
+      "type": "org.lwjgl.opengl.GL",
+      "allDeclaredMethods": true
+    }
+  ],
+  "resources": [
+    { "glob": "windows/x64/org/lwjgl/lwjgl.dll" },
+    { "glob": "windows/x64/org/lwjgl/glfw/glfw.dll" },
+    { "glob": "windows/x64/org/lwjgl/opengl/lwjgl_opengl.dll" },
+    { "glob": "windows/x64/org/lwjgl/nanovg/lwjgl_nanovg.dll" },
+    { "glob": "META-INF/windows/x64/org/lwjgl/lwjgl.dll.sha1" },
+    { "glob": "META-INF/windows/x64/org/lwjgl/glfw/glfw.dll.sha1" },
+    { "glob": "META-INF/windows/x64/org/lwjgl/opengl/lwjgl_opengl.dll.sha1" },
+    { "glob": "META-INF/windows/x64/org/lwjgl/nanovg/lwjgl_nanovg.dll.sha1" }
+  ],
+  "jni": [
+    {
+      "type": "org.lwjgl.nanovg.NanoVGGLConfig",
+      "allDeclaredMethods": true,
+      "methods": [
+        { "name": "configGL", "parameterTypes": ["long"] }
+      ]
+    }
+  ]
+}
